@@ -4,162 +4,165 @@
 
 **Bulk Wedding Invitation Email Sender**
 
-Gửi email mời đám cưới hàng loạt với template HTML đẹp mắt, đọc danh sách khách mời từ Excel, gửi qua SMTP.
+Send bulk wedding invitation emails with a beautiful HTML template, reading guest lists from Excel and delivering via SMTP.
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+[🇻🇳 Tiếng Việt](README.vi.md)
 
 </div>
 
 ---
 
-## ✨ Tính năng
+## ✨ Features
 
-- 📧 **Gửi email hàng loạt** — gửi đến toàn bộ danh sách khách mời từ file Excel
-- 🎨 **Template HTML premium** — thiết kế Navy & Gold sang trọng, responsive
-- 🔒 **Bảo mật** — credentials lưu trong `.env`, dữ liệu khách mời git-ignored
-- 🧪 **Dry-run mode** — preview toàn bộ email mà không gửi thật
-- 📝 **Logging chi tiết** — ghi log ra console + file, kèm tổng kết cuối mỗi lần chạy
-- ⏱️ **Anti-spam** — tùy chỉnh delay giữa các email để tránh bị đánh dấu spam
-- ✅ **Validation** — tự động bỏ qua hàng thiếu dữ liệu, log cảnh báo rõ ràng
+- 📧 **Bulk email sending** — send to your entire guest list from an Excel file
+- 🎨 **Premium HTML template** — elegant Navy & Gold design, fully responsive
+- 🔒 **Secure** — credentials stored in `.env`, guest data git-ignored
+- 🧪 **Dry-run mode** — preview all emails without actually sending
+- 📝 **Detailed logging** — console + file output with summary report
+- ⏱️ **Anti-spam** — configurable delay between emails to avoid spam filters
+- ✅ **Validation** — automatically skips rows with missing data, with clear warnings
 
 ---
 
-## 🚀 Bắt đầu nhanh
+## 🚀 Quick Start
 
-### 1. Clone & Cài đặt
+### 1. Clone & Install
 
 ```bash
-git clone <repo-url>
-cd AutoSendMail
+git clone https://github.com/vtrinhit/auto-sendmail.git
+cd auto-sendmail
 
-# Tạo virtual environment (khuyến nghị)
+# Create virtual environment (recommended)
 python -m venv venv
 venv\Scripts\activate        # Windows
 # source venv/bin/activate   # Linux/Mac
 
-# Cài dependencies
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Cấu hình `.env`
+### 2. Configure `.env`
 
-Tạo file `.env` tại thư mục gốc:
+Create a `.env` file in the project root:
 
 ```env
 SMTP_SERVER=smtp.office365.com
 SMTP_PORT=587
 SENDER_EMAIL=your-email@example.com
 SENDER_PASSWORD=your-app-password
-SENDER_NAME=Tên của bạn
+SENDER_NAME=Your Name
 ```
 
 > [!WARNING]
-> Sử dụng **App Password** thay vì mật khẩu tài khoản chính.
-> File `.env` đã được thêm vào `.gitignore` — không bao giờ commit credentials.
+> Use an **App Password** instead of your account password.
+> The `.env` file is git-ignored — credentials will never be committed.
 
-### 3. Tạo file `input.xlsx`
+### 3. Create `input.xlsx`
 
 > [!IMPORTANT]
-> File `input.xlsx` chứa thông tin cá nhân khách mời nên đã được thêm vào `.gitignore`.
-> Sau khi clone repo, bạn cần tự tạo file này.
+> `input.xlsx` contains personal guest information and is git-ignored.
+> You must create this file yourself after cloning.
 
-Tạo file Excel tại thư mục gốc với cấu trúc:
+Create an Excel file in the project root with this structure:
 
-| Cột | Nội dung           | Bắt buộc |
-|-----|--------------------|----------|
-| B   | Tên khách mời       | ✅       |
-| C   | Email khách mời     | ✅       |
-| J   | Link thiệp mời     | ✅       |
+| Column | Content           | Required |
+|--------|-------------------|----------|
+| B      | Guest name        | ✅       |
+| C      | Guest email       | ✅       |
+| J      | Invitation link   | ✅       |
 
-- **Row 1:** Header (tự động bỏ qua)
-- **Row 2+:** Dữ liệu khách mời
-- Các row thiếu tên, email hoặc link sẽ tự động bỏ qua kèm log cảnh báo
+- **Row 1:** Header (automatically skipped)
+- **Row 2+:** Guest data
+- Rows missing name, email, or link are automatically skipped with a warning
 
-### 4. Chạy
+### 4. Run
 
 ```bash
-# ✅ Luôn preview trước khi gửi thật
+# ✅ Always preview before sending
 python mail.py --dry-run
 
-# 📧 Gửi email cho tất cả khách mời
+# 📧 Send emails to all guests
 python mail.py
 ```
 
 ---
 
-## 📖 Sử dụng nâng cao
+## 📖 Advanced Usage
 
 ```bash
-# Dùng file Excel khác
+# Use a different Excel file
 python mail.py --file path/to/guests.xlsx
 
-# Tùy chỉnh delay giữa mỗi email (mặc định: 2 giây)
+# Custom delay between emails (default: 2 seconds)
 python mail.py --delay 5
 
-# Bật chế độ debug (hiện thêm thông tin chi tiết)
+# Enable debug mode (verbose output)
 python mail.py --verbose
 
-# Kết hợp nhiều tùy chọn
+# Combine multiple options
 python mail.py --file guests.xlsx --delay 3 --verbose
 ```
 
 ### CLI Options
 
-| Option              | Mặc định      | Mô tả                                      |
-|---------------------|---------------|---------------------------------------------|
-| `-f`, `--file`      | `input.xlsx`  | Đường dẫn file Excel danh sách khách mời     |
-| `--dry-run`         | `false`       | Preview email mà không gửi thật              |
-| `-d`, `--delay`     | `2.0`         | Delay (giây) giữa mỗi email                 |
-| `-v`, `--verbose`   | `false`       | Bật chế độ debug logging                     |
+| Option              | Default       | Description                              |
+|---------------------|---------------|------------------------------------------|
+| `-f`, `--file`      | `input.xlsx`  | Path to the Excel file with guest data   |
+| `--dry-run`         | `false`       | Preview emails without sending           |
+| `-d`, `--delay`     | `2.0`         | Delay (seconds) between each email       |
+| `-v`, `--verbose`   | `false`       | Enable debug logging                     |
 
 ---
 
-## 📁 Cấu trúc dự án
+## 📁 Project Structure
 
 ```
 AutoSendMail/
 ├── .env                  # 🔒 SMTP credentials (git-ignored)
 ├── .gitignore            # Git ignore rules
 ├── requirements.txt      # Python dependencies
-├── config.py             # Load & validate biến môi trường
-├── excel_reader.py       # Đọc & validate danh sách khách mời
-├── email_template.py     # Template HTML email (Navy & Gold)
-├── mail.py               # 🚀 Entry point — CLI & bulk send
-├── input.xlsx            # 📋 Danh sách khách mời (git-ignored, tự tạo)
+├── config.py             # Load & validate environment variables
+├── excel_reader.py       # Read & validate guest list from Excel
+├── email_template.py     # HTML email template (Navy & Gold)
+├── mail.py               # 🚀 Entry point — CLI & bulk sender
+├── input.xlsx            # 📋 Guest list (git-ignored, create your own)
 ├── logs/                 # 📝 Log files (git-ignored)
-└── README.md
+├── README.md             # 🇬🇧 English docs (this file)
+└── README.vi.md          # 🇻🇳 Vietnamese docs
 ```
 
 ---
 
 ## 📝 Logging
 
-Mỗi lần chạy tạo file log tại:
+Each run creates a log file at:
 
 ```
 logs/send_mail_YYYYMMDD_HHMMSS.log
 ```
 
-Chứa chi tiết từng email: thành công / thất bại, lỗi cụ thể, và tổng kết cuối.
+Contains per-email details (success/failure), specific errors, and a final summary.
 
 ---
 
-## 🛡️ Bảo mật
+## 🛡️ Security
 
-| File          | Trạng thái     | Lý do                                |
-|---------------|----------------|--------------------------------------|
-| `.env`        | 🔒 Git-ignored | Chứa mật khẩu SMTP                   |
-| `input.xlsx`  | 🔒 Git-ignored | Chứa thông tin cá nhân khách mời      |
-| `logs/`       | 🔒 Git-ignored | Có thể chứa email addresses trong log |
+| File          | Status         | Reason                                  |
+|---------------|----------------|-----------------------------------------|
+| `.env`        | 🔒 Git-ignored | Contains SMTP password                  |
+| `input.xlsx`  | 🔒 Git-ignored | Contains guest personal information     |
+| `logs/`       | 🔒 Git-ignored | May contain email addresses in logs     |
 
 ---
 
-## 📋 Yêu cầu hệ thống
+## 📋 System Requirements
 
 - **Python** 3.10+
 - **Dependencies:** `openpyxl`, `python-dotenv`
-- **SMTP:** Tài khoản Office365 / Outlook với App Password
+- **SMTP:** Office365 / Outlook account with App Password
 
 ---
 
